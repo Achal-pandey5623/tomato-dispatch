@@ -1,22 +1,29 @@
-# Java / Maven build output
+# Java / Maven
 backend/target/
+*.jar
+*.war
+*.class
 
-# Node / Vite dependencies and build output
+# Node / Vite / React
 frontend/node_modules/
 frontend/dist/
+frontend/.vite/
+npm-debug.log*
 
-# Local environment files and credentials
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment & Secrets
 .env
-.env.*
-!.env.example
+.env.local
+.env.*.local
 
-# Logs and local database exports
-*.log
-*.dump
-*.sql.gz
-
-# Editors and operating system files
+# IDE & OS
 .idea/
 .vscode/
+*.iml
 .DS_Store
 Thumbs.db
+*.log
