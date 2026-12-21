@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato_dispatch}
+    username: ${DATABASE_USERNAME:tomato}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 30
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+tomato:
+  jwt:
+    secret: ${JWT_SECRET}
+  payments:
+    webhook-secret: ${PAYMENT_WEBHOOK_SECRET}
+  dispatch:
+    redis-enabled: true

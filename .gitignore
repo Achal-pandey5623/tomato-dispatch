@@ -1,0 +1,22 @@
+# Java / Maven build output
+backend/target/
+
+# Node / Vite dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local environment files and credentials
+.env
+.env.*
+!.env.example
+
+# Logs and local database exports
+*.log
+*.dump
+*.sql.gz
+
+# Editors and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

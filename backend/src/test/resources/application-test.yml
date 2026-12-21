@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tomatotest;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+tomato:
+  jwt:
+    secret: test-only-jwt-secret-for-integration-tests-2026
+  eval:
+    hooks-enabled: true
+  payments:
+    webhook-secret: whsec_aiopen_r2_test
+    webhook-tolerance-seconds: 300
+  rider:
+    offline-after-seconds: 60
+    offline-sweep-ms: 60000
+  dispatch:
+    offer-timeout-seconds: 30
+    expiry-sweep-ms: 200
+    worker-threads: 4
+    redis-enabled: false
+  rate-limit:
+    enabled: false
+  sse:
+    heartbeat-ms: 60000
