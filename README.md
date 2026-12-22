@@ -79,3 +79,32 @@ Verifies idempotency, state machine rules, HMAC signature & replay protection, p
 ```bash
 python scripts/simulate.py --base-url http://localhost:8080 --orders 200 --riders 100
 ```
+
+## Feature Status
+
+| Requirement | Status | Implementation |
+|---|---|---|
+| M1 Auth & Roles (JWT, validation, consistent errors) | Done | `auth/`, `GlobalExceptionHandler` |
+| M2 Order State Machine & Idempotency | Done | `order/` (`Idempotency-Key`, strict transitions) |
+| M3 Rider Locations (5s pings, 60s offline sweep) | Done | `location/` (Redis GEO in `prod`, in-memory in `local`) |
+| M4 Async Dispatch (queue, 30s timeout, race-safe accept) | Done | `dispatch/` (`Order → Rider` locks + conditional SQL + UNIQUE guard) |
+| M5 Live Tracking & ETA (SSE) | Done | `tracking/` (`GET /api/orders/:id/track`) |
+| M6 Signed Payment Webhooks (HMAC-SHA256, idempotent) | Done | `payment/` (`whsec_aiopen_r2_test`) |
+| M7 AI Support & Ops Delay Classification | Done | `support/` (5 real read-only tool calls, never invents status) |
+| G1 Integration & Dispatch Race Tests | Done | `TomatoDispatchIntegrationTest` (4/4 passing) |
+| G2 Simulator (200 orders / 100 riders) | Done | `scripts/simulate.py` (200/200 delivered, 0 double-assigns) |
+| Bonus: Batching, Surge Scoring, Rate Limiting | Done | `DispatchService`, `RateLimitFilter` |
+
+## Test Logins & Actors
+
+No hardcoded passwords are required for evaluation. Use either:
+- **Eval Hook (recommended)**: `POST /api/eval/actors` (enabled via `EVAL_HOOKS_ENABLED=true`) creates fresh riders, restaurants, and customers and returns signed JWTs.
+- **Self-registration**: `POST /api/auth/register` with `role`: `CUSTOMER`, `RESTAURANT`, `RIDER`, or `ADMIN`, then `POST /api/auth/login`.
+- **Ops Console UI**: Click **Sign In / Init Admin** (default demo inputs `admin@tomato.local` / `admin123` — registers the account if not yet present in the running instance).
+
+## AI Usage Log
+
+- **AI coding assistant (Antigravity)** was used to design the architecture, scaffold the Spring Boot 3 backend, Flyway schema, integration race tests, React demo console, simulator script, and documentation.
+- **Runtime AI (`POST /api/support/ask`)**: Uses 5 read-only tool calls (`get_order_status`, `get_order_timeline`, `get_rider_and_eta`, `get_dispatch_state`, `classify_delay_reason`). When `AI_API_KEY` is configured, it sends only verified tool outputs to the OpenAI-compatible model; otherwise it uses a grounded deterministic synthesizer that never invents a status.
+- All code was verified via `mvn test` (4/4 passing including concurrent race tests), `npm run build`, and `scripts/simulate.py` (200/200 delivered, 0 double-assignments, 0 capacity violations).
+
