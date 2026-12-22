@@ -1,0 +1,26 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://tomato-dispatch-backend.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/docs"
+  to = "https://tomato-dispatch-backend.onrender.com/docs"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/v3/*"
+  to = "https://tomato-dispatch-backend.onrender.com/v3/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
