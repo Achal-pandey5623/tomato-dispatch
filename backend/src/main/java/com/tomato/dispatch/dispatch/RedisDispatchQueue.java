@@ -45,6 +45,11 @@ public class RedisDispatchQueue implements DispatchQueue {
             return Optional.of(objectMapper.readValue(json, DispatchJob.class));
         } catch (Exception ex) {
             log.warn("Error polling Redis dispatch queue: {}", ex.getMessage());
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
             return Optional.empty();
         }
     }
